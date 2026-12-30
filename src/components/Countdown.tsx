@@ -8,7 +8,7 @@ interface TimeLeft {
 	isPast: boolean;
 }
 
-export default function Countdown({ targetDate = '2027-06-19T13:00:00+02:00' }: { targetDate?: string }) {
+export default function Countdown({ targetDate = '2027-06-19T12:00:00+02:00' }: { targetDate?: string }) {
 	const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
 	useEffect(() => {

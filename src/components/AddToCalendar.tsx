@@ -12,8 +12,8 @@ export default function AddToCalendar({
 	title = "Vörabosc 4.0 - 40 Anys d'Edu",
 	description = "Celebració del 40è aniversari d'Edu a La Pèrgola (Carpes Vig Estiu). Vermut, arrossos, pastís, música en directe i foodtrucks!",
 	location = "La Pèrgola, Carpes Vig Estiu, Vic, Barcelona",
-	startDate = "2027-06-19T13:00:00+02:00",
-	endDate = "2027-06-20T00:00:00+02:00"
+	startDate = "2027-06-19T12:00:00+02:00",
+	endDate = "2027-06-19T23:00:00+02:00"
 }: Props) {
 	const [isOpen, setIsOpen] = useState(false);
 
