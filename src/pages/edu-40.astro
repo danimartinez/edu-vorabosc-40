@@ -10,23 +10,38 @@ import LocationStay from '../components/LocationStay.astro';
 import LegacySection from '../components/LegacySection.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, EVENT_DATA } from '../consts';
 
-// Fotos temporals per al mosaic del Hero (substituir per les fotos de l'Edu)
+// Fotos de l'Edu per al mosaic dinàmic del Hero (optimitzades en .webp, respectant la proporció original)
 const heroRow1 = [
-	'/images/history/vorabosc-history-1.jpg',
-	'/images/history/vorabosc-history-2.jpg',
-	'/images/history/vorabosc-history-3.jpg',
-	'/images/history/vorabosc-history-4.jpg',
-	'/images/history/vorabosc-history-1.jpg',
-	'/images/history/vorabosc-history-3.jpg',
+	{ src: '/images/mosaic/edu-01.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-09.webp', w: 960, h: 540 },
+	{ src: '/images/mosaic/edu-03.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-04.webp', w: 541, h: 540 },
+	{ src: '/images/mosaic/edu-05.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-07.webp', w: 430, h: 540 },
+	{ src: '/images/mosaic/edu-16.webp', w: 540, h: 540 },
+	{ src: '/images/mosaic/edu-11.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-13.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-17.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-19.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-21.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-23.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-25.webp', w: 360, h: 540 },
 ];
 
 const heroRow2 = [
-	'/images/history/vorabosc-history-3.jpg',
-	'/images/history/vorabosc-history-4.jpg',
-	'/images/history/vorabosc-history-1.jpg',
-	'/images/history/vorabosc-history-2.jpg',
-	'/images/history/vorabosc-history-4.jpg',
-	'/images/history/vorabosc-history-2.jpg',
+	{ src: '/images/mosaic/edu-02.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-06.webp', w: 570, h: 540 },
+	{ src: '/images/mosaic/edu-08.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-10.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-27.webp', w: 959, h: 540 },
+	{ src: '/images/mosaic/edu-12.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-14.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-15.webp', w: 304, h: 540 },
+	{ src: '/images/mosaic/edu-24.webp', w: 540, h: 540 },
+	{ src: '/images/mosaic/edu-18.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-20.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-22.webp', w: 405, h: 540 },
+	{ src: '/images/mosaic/edu-26.webp', w: 436, h: 540 },
 ];
 ---
 
@@ -46,12 +61,18 @@ const heroRow2 = [
 				<!-- Row 1 -->
 				<div class="flex-1 min-h-0 overflow-hidden">
 					<div class="animate-marquee-left h-full">
-						{[...heroRow1, ...heroRow1].map((src, i) => (
-							<div class="h-full aspect-[4/3] shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden">
+						{[...heroRow1, ...heroRow1].map((photo, i) => (
+							<div
+								class="h-full shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden bg-slate-900"
+								style={`aspect-ratio: ${photo.w} / ${photo.h};`}
+							>
 								<img
-									src={src}
+									src={photo.src}
+									width={photo.w}
+									height={photo.h}
 									alt=""
-									fetchpriority={i < 2 ? 'high' : undefined}
+									fetchpriority={i < 4 ? 'high' : undefined}
+									loading={i < 6 ? 'eager' : 'lazy'}
 									class="w-full h-full object-cover"
 								/>
 							</div>
@@ -62,12 +83,17 @@ const heroRow2 = [
 				<!-- Row 2 -->
 				<div class="flex-1 min-h-0 overflow-hidden">
 					<div class="animate-marquee-right h-full">
-						{[...heroRow2, ...heroRow2].map((src) => (
-							<div class="h-full aspect-[4/3] shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden">
+						{[...heroRow2, ...heroRow2].map((photo, i) => (
+							<div
+								class="h-full shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden bg-slate-900"
+								style={`aspect-ratio: ${photo.w} / ${photo.h};`}
+							>
 								<img
-									src={src}
+									src={photo.src}
+									width={photo.w}
+									height={photo.h}
 									alt=""
-									loading="lazy"
+									loading={i < 6 ? 'eager' : 'lazy'}
 									class="w-full h-full object-cover"
 								/>
 							</div>

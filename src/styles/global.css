@@ -132,14 +132,14 @@
 .animate-marquee-left {
 	display: flex;
 	width: max-content;
-	animation: marquee-left 45s linear infinite;
+	animation: marquee-left 85s linear infinite;
 	will-change: transform;
 }
 
 .animate-marquee-right {
 	display: flex;
 	width: max-content;
-	animation: marquee-right 50s linear infinite;
+	animation: marquee-right 95s linear infinite;
 	will-change: transform;
 }
 
