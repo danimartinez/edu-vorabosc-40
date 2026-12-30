@@ -62,20 +62,16 @@ const heroRow2 = [
 				<div class="flex-1 min-h-0 overflow-hidden">
 					<div class="animate-marquee-left h-full">
 						{[...heroRow1, ...heroRow1].map((photo, i) => (
-							<div
-								class="h-full shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden bg-slate-900"
-								style={`aspect-ratio: ${photo.w} / ${photo.h};`}
-							>
-								<img
-									src={photo.src}
-									width={photo.w}
-									height={photo.h}
-									alt=""
-									fetchpriority={i < 4 ? 'high' : undefined}
-									loading={i < 6 ? 'eager' : 'lazy'}
-									class="w-full h-full object-cover"
-								/>
-							</div>
+							<img
+								src={photo.src}
+								width={photo.w}
+								height={photo.h}
+								alt=""
+								loading="eager"
+								decoding="async"
+								fetchpriority={i < 4 ? 'high' : undefined}
+								class="h-full w-auto max-w-none shrink-0 mr-3 sm:mr-4 rounded-2xl object-cover bg-slate-900"
+							/>
 						))}
 					</div>
 				</div>
@@ -83,20 +79,16 @@ const heroRow2 = [
 				<!-- Row 2 -->
 				<div class="flex-1 min-h-0 overflow-hidden">
 					<div class="animate-marquee-right h-full">
-						{[...heroRow2, ...heroRow2].map((photo, i) => (
-							<div
-								class="h-full shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden bg-slate-900"
-								style={`aspect-ratio: ${photo.w} / ${photo.h};`}
-							>
-								<img
-									src={photo.src}
-									width={photo.w}
-									height={photo.h}
-									alt=""
-									loading={i < 6 ? 'eager' : 'lazy'}
-									class="w-full h-full object-cover"
-								/>
-							</div>
+						{[...heroRow2, ...heroRow2].map((photo) => (
+							<img
+								src={photo.src}
+								width={photo.w}
+								height={photo.h}
+								alt=""
+								loading="eager"
+								decoding="async"
+								class="h-full w-auto max-w-none shrink-0 mr-3 sm:mr-4 rounded-2xl object-cover bg-slate-900"
+							/>
 						))}
 					</div>
 				</div>
