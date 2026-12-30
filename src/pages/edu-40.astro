@@ -9,6 +9,25 @@ import ScheduleSection from '../components/ScheduleSection.astro';
 import LocationStay from '../components/LocationStay.astro';
 import LegacySection from '../components/LegacySection.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, EVENT_DATA } from '../consts';
+
+// Fotos temporals per al mosaic del Hero (substituir per les fotos de l'Edu)
+const heroRow1 = [
+	'/images/history/vorabosc-history-1.jpg',
+	'/images/history/vorabosc-history-2.jpg',
+	'/images/history/vorabosc-history-3.jpg',
+	'/images/history/vorabosc-history-4.jpg',
+	'/images/history/vorabosc-history-1.jpg',
+	'/images/history/vorabosc-history-3.jpg',
+];
+
+const heroRow2 = [
+	'/images/history/vorabosc-history-3.jpg',
+	'/images/history/vorabosc-history-4.jpg',
+	'/images/history/vorabosc-history-1.jpg',
+	'/images/history/vorabosc-history-2.jpg',
+	'/images/history/vorabosc-history-4.jpg',
+	'/images/history/vorabosc-history-2.jpg',
+];
 ---
 
 <!doctype html>
@@ -19,18 +38,54 @@ import { SITE_TITLE, SITE_DESCRIPTION, EVENT_DATA } from '../consts';
 	<body class="bg-white text-slate-900 selection:bg-amber-400 selection:text-slate-950">
 		<Header />
 
-		<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+		<!-- SECTION 1: FULL-WIDTH HERO WITH DYNAMIC PHOTO MOSAIC -->
+		<section id="inici" class="relative w-full overflow-hidden bg-slate-950 text-center">
 			
-			<!-- HERO SECTION -->
-			<section id="inici" class="pt-6 sm:pt-12 pb-16 sm:pb-24 text-center relative">
-				
-				<!-- Ambient background glow behind Hero -->
-				<div class="absolute -top-10 left-1/2 -translate-x-1/2 w-72 sm:w-[520px] h-72 sm:h-[420px] bg-gradient-to-tr from-amber-300/20 via-sky-300/20 to-amber-200/15 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+			<!-- Dynamic Photo Mosaic Background (2 rows moving in opposite directions) -->
+			<div class="absolute inset-0 flex flex-col gap-3 sm:gap-4 py-3 sm:py-4 select-none pointer-events-none" aria-hidden="true">
+				<!-- Row 1 -->
+				<div class="flex-1 min-h-0 overflow-hidden">
+					<div class="animate-marquee-left h-full">
+						{[...heroRow1, ...heroRow1].map((src, i) => (
+							<div class="h-full aspect-[4/3] shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden">
+								<img
+									src={src}
+									alt=""
+									fetchpriority={i < 2 ? 'high' : undefined}
+									class="w-full h-full object-cover"
+								/>
+							</div>
+						))}
+					</div>
+				</div>
 
+				<!-- Row 2 -->
+				<div class="flex-1 min-h-0 overflow-hidden">
+					<div class="animate-marquee-right h-full">
+						{[...heroRow2, ...heroRow2].map((src) => (
+							<div class="h-full aspect-[4/3] shrink-0 mr-3 sm:mr-4 rounded-2xl overflow-hidden">
+								<img
+									src={src}
+									alt=""
+									loading="lazy"
+									class="w-full h-full object-cover"
+								/>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+
+			<!-- Dark Festive Overlay for Text Legibility -->
+			<div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/65 to-slate-950/85 pointer-events-none" aria-hidden="true"></div>
+			<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.18)_0%,rgba(14,165,233,0.12)_45%,transparent_75%)] pointer-events-none" aria-hidden="true"></div>
+
+			<!-- Hero Foreground Content -->
+			<div class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
 				<!-- Festival Badge Logo Banner -->
 				<div class="max-w-md sm:max-w-lg mx-auto mb-8 relative group">
-					<div class="absolute -inset-1 bg-gradient-to-r from-amber-300 via-amber-400 to-sky-300 rounded-3xl blur-md opacity-40 group-hover:opacity-70 transition duration-500"></div>
-					<div class="relative rounded-3xl overflow-hidden glass-card border border-slate-200/80 p-2 sm:p-3 shadow-xl bg-white/90">
+					<div class="absolute -inset-1.5 bg-gradient-to-r from-amber-300 via-amber-400 to-sky-400 rounded-3xl blur-lg opacity-55 group-hover:opacity-80 transition duration-500"></div>
+					<div class="relative rounded-3xl overflow-hidden border border-white/25 p-2 sm:p-3 shadow-2xl bg-white/95">
 						<img
 							src="/logo/vorabosc-banner.jpg"
 							alt="Vörabosc Logotip Oficial"
@@ -40,24 +95,34 @@ import { SITE_TITLE, SITE_DESCRIPTION, EVENT_DATA } from '../consts';
 				</div>
 
 				<!-- Date Display -->
-				<h2 class="text-3xl sm:text-5xl md:text-6xl font-bold text-slate-900 font-heading tracking-wide mb-6">
+				<h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-heading tracking-wide mb-6 drop-shadow-md">
 					19 DE JUNY DEL 2027
 				</h2>
 
 				<!-- Text Invitació / Una celebració de vida -->
-				<div class="max-w-2xl mx-auto mb-10 text-center space-y-4 px-2">
-					<h3 class="text-2xl sm:text-3xl font-heading tracking-wide text-slate-900">
+				<div class="max-w-2xl mx-auto text-center space-y-4 px-2">
+					<h3 class="text-2xl sm:text-3xl font-heading tracking-wide text-white drop-shadow-xs">
 						Una celebració de vida
 					</h3>
 
-					<h4 class="text-lg sm:text-xl font-bold text-amber-600 font-body italic">
+					<h4 class="text-lg sm:text-xl font-bold text-amber-300 font-body italic drop-shadow-xs">
 						"No em caso, però no cada dia es fan 40 anys..."
 					</h4>
 
-					<p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+					<p class="text-slate-100/95 text-sm sm:text-base leading-relaxed drop-shadow-xs">
 						Al cap i a la fi, com que a la vida hi som de pas, celebrem-la com cal! I la millor excusa és un dia complet amb vermut, arrossada, música en directe, berenar amb la mítica coca del mossèn per bufar espelmes i food truck per aguantar ballant fins a l'última cançó.
 					</p>
 				</div>
+			</div>
+		</section>
+
+		<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+			
+			<!-- SECTION 2: EVENT QUICK INFO, COUNTDOWN & ACTIONS -->
+			<section id="detalls" class="pb-12 sm:pb-20 text-center relative">
+				
+				<!-- Ambient background glow -->
+				<div class="absolute -top-6 left-1/2 -translate-x-1/2 w-72 sm:w-[520px] h-64 sm:h-[320px] bg-gradient-to-tr from-amber-300/20 via-sky-300/20 to-amber-200/15 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
 
 				<!-- Location & Hours Quick Pill -->
 				<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold text-slate-600 mb-12">

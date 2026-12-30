@@ -118,4 +118,36 @@
 	animation: pulse-subtle 3s ease-in-out infinite;
 }
 
+/* Infinite photo marquee for Hero mosaic background */
+@keyframes marquee-left {
+	0% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+	0% { transform: translate3d(-50%, 0, 0); }
+	100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
+	display: flex;
+	width: max-content;
+	animation: marquee-left 45s linear infinite;
+	will-change: transform;
+}
+
+.animate-marquee-right {
+	display: flex;
+	width: max-content;
+	animation: marquee-right 50s linear infinite;
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-marquee-left,
+	.animate-marquee-right {
+		animation: none;
+	}
+}
+
 
